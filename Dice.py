@@ -3,15 +3,12 @@ import random
 
 
 
-def Display_Dice(Random_number, i):
-    x = dice_art[Random_number][i]
-    print("  ", x)
+def Display_Dice(Random_number):
+    for line in dice_art[Random_number]:
+        print(line)
+    print('')
+    
 
-# Display_Dice(3, 0)
-# Display_Dice(3, 1)
-# Display_Dice(3, 2)
-# Display_Dice(3, 3)
-# Display_Dice(3, 4)
 
 def main():
     is_running = True
@@ -23,16 +20,24 @@ def main():
             continue
         Number_of_Dices = int(Number_of_Dices)
         # 2
+        Total = 0
         my_list = []
         # Generate i random Numbers 
         for i in range(Number_of_Dices):
             Random_number = random.randint(1, 6)
+            Total += Random_number
             my_list.append(Random_number)
         
-        for i in range(Number_of_Dices):
-            Random_number = my_list[i]
-            Display_Dice(Random_number, i)
-        
+        for i in my_list:
+            Display_Dice(i)
+        #need nested if loop 
+
+        print("The Total is: ", Total)
+
+        quite = input("Want to continue? y/n ")
+        if quite.lower() == 'y':
+            continue 
+        elif quite.lower() == 'n':
+            break
 main()
 
-        
